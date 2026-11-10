@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StorScrap — Catálogos de tiendas online en datos</title>
+  <meta name="description" content="Convertí el catálogo de cualquier tienda online en datos listos para usar: productos, precios, stock e imágenes.">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="/" aria-label="StorScrap, inicio">
+        <img src="/logo.svg" alt="" width="56" height="36">
+        <span>Stor<strong>Scrap</strong></span>
+      </a>
+      <nav class="nav">
+        <a href="#como-funciona">Cómo funciona</a>
+        <button type="button" class="boton boton--contorno" data-abrir-planes>Membresías</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="contenedor hero__grid">
+        <div class="hero__texto">
+          <p class="etiqueta">Datos de e‑commerce, listos para usar</p>
+          <h1>Convertí el catálogo de cualquier tienda online en una base de datos</h1>
+          <p class="hero__bajada">Productos, precios, stock, marcas e imágenes en minutos. Sin programar.</p>
+          <ul class="confianza">
+            <li>Respeta las reglas de cada tienda (robots.txt)</li>
+            <li>Exportación a CSV y JSON</li>
+            <li>Historial de precios</li>
+          </ul>
+        </div>
+
+        <form class="tarjeta formulario" id="formulario" novalidate>
+          <div class="paso-titulo"><span class="paso-numero">1</span> ¿Qué tienda querés extraer?</div>
+          <label class="campo__etiqueta" for="url-tienda">Dirección (URL) de la tienda o de una categoría</label>
+          <div class="campo">
+            <svg class="campo__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+            <input id="url-tienda" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false"
+                   placeholder="https://www.tienda.com/categoria/zapatillas" aria-describedby="ayuda-url error-url" required>
+          </div>
+          <p class="campo__ayuda" id="ayuda-url">Copiá la dirección desde la barra de tu navegador y pegala acá. Ejemplos:</p>
+          <div class="ejemplos" role="group" aria-label="Ejemplos de URL">
+            <button type="button" class="chip" data-ejemplo="https://www.tienda.com">Tienda completa<br><code>https://www.tienda.com</code></button>
+            <button type="button" class="chip" data-ejemplo="https://www.tienda.com/collections/remeras">Una categoría<br><code>…/collections/remeras</code></button>
+          </div>
+          <p class="campo__error" id="error-url" role="alert" hidden></p>
+          <label class="casilla">
+            <input type="checkbox" id="navegador">
+            <span>La tienda carga sus productos con JavaScript <small>(más lento, más compatible)</small></span>
+          </label>
+          <button type="submit" class="boton boton--primario boton--grande" id="boton-extraer">Extraer catálogo</button>
+          <p class="nota">Vista previa gratuita: hasta <strong data-vp-max>24</strong> productos.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contenedor progreso" id="progreso" hidden aria-live="polite">
+      <div class="tarjeta">
+        <div class="progreso__cabecera">
+          <div class="cargando" id="cargando" role="status">
+            <span class="cargando__anillo" aria-hidden="true"></span>
+            <div>
+              <p class="cargando__titulo" id="estado-titulo">Conectando con la tienda…</p>
+              <p class="cargando__detalle" id="estado-detalle">Esto puede tardar unos segundos.</p>
+            </div>
+          </div>
+          <p class="contador"><strong id="contador">0</strong> productos</p>
+        </div>
+        <div class="barra" aria-hidden="true"><div class="barra__relleno" id="barra"></div></div>
+        <div class="galeria" id="galeria" aria-label="Imágenes de los productos encontrados"></div>
+      </div>
+    </section>
+
+    <section class="contenedor resultados" id="resultados" hidden>
+      <div class="resultados__cabecera">
+        <div>
+          <div class="paso-titulo"><span class="paso-numero">2</span> Vista previa de tus datos</div>
+          <p class="resultados__resumen" id="resumen"></p>
+        </div>
+        <button type="button" class="boton boton--contorno" id="nueva-busqueda">Nueva extracción</button>
+      </div>
+      <div class="tabla-envoltura tarjeta">
+        <table class="tabla">
+          <thead>
+            <tr><th scope="col">Producto</th><th scope="col">Marca / categoría</th><th scope="col">Precio</th><th scope="col">Stock</th><th scope="col">Variantes</th></tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+        <div class="muro" id="muro">
+          <div class="muro__caja">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="muro__candado"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <div class="paso-titulo paso-titulo--claro"><span class="paso-numero">3</span> Accedé al catálogo completo</div>
+            <p id="muro-texto">Estás viendo una parte de los productos. Con una membresía obtenés todos los datos y los descargás en CSV o JSON.</p>
+            <button type="button" class="boton boton--dorado boton--grande" data-abrir-planes>Ver membresías</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contenedor como" id="como-funciona">
+      <h2>Cómo funciona</h2>
+      <ol class="pasos">
+        <li><span class="paso-numero">1</span><h3>Pegá la URL</h3><p>De la tienda completa o de una categoría.</p></li>
+        <li><span class="paso-numero">2</span><h3>Extraemos el catálogo</h3><p>Nombre, precio, stock, marca, variantes e imágenes.</p></li>
+        <li><span class="paso-numero">3</span><h3>Descargá tus datos</h3><p>En CSV o JSON, listos para Excel, tu ERP o tu tienda.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span>© StorScrap</span>
+      <span>Usá los datos respetando los términos de cada tienda.</span>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal-planes" aria-labelledby="titulo-planes">
+    <div class="modal__cabecera">
+      <div>
+        <h2 id="titulo-planes">Elegí tu membresía</h2>
+        <p>Elegí cuántos productos necesitás. Pagá en <strong>USD</strong> o <strong>USDT</strong>.</p>
+      </div>
+      <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <div class="planes" id="planes"></div>
+    <p class="modal__aviso" id="aviso-pago" role="status" hidden></p>
+  </dialog>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

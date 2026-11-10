@@ -1,0 +1,26 @@
+{
+  "name": "storscrap",
+  "version": "0.1.0",
+  "description": "StorScrap: extrae el catálogo completo de tiendas online y lo guarda en SQLite",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "storscrap": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/cli.js servidor",
+    "scrape": "node src/cli.js scrape",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "vitest": "5.1.0"
+  },
+  "dependencies": {
+    "playwright": "1.64.1"
+  }
+}
