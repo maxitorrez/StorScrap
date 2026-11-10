@@ -42,6 +42,7 @@ Flujo: URL → redirecciones (validadas) → robots.txt → ¿plataforma con API
 - Pruebas: `npm test` (unitarias, integración contra tiendas falsas locales `tests/tienda-falsa.js`, E2E con Chromium real). Capturas: `STORSCRAP_CAPTURAS=<carpeta> npm test`
 - Convenciones: TDD con skill `tdd-testing-validation` (RED verificado antes de implementar); casos reales que fallaron se vuelven pruebas permanentes; cada cambio de cobertura se re-mide con `evaluar` y se registra en Historial del inventario.
 - Entorno: `ML_CLIENT_ID`, `ML_CLIENT_SECRET` (solo en variables de entorno, nunca en archivos ni argumentos).
+- Repositorio: https://github.com/maxitorrez/StorScrap (privado, rama `main`). Fuera de Git: `datos/`, `*.db`, `.diag/`, `node_modules/`.
 - Bases de prueba en `datos/` (`*.db`): no son fuente; se pueden regenerar.
 
 ## 5. Decisiones (cerradas; no reabrir sin el usuario)
